@@ -1,0 +1,8 @@
+{
+  "name": "arch-aware",
+  "version": "0.1.0",
+  "description": "Continuous architecture awareness for multi-module projects. Catches boundary violations, circular dependencies, and architectural drift in real time during Claude Code sessions.",
+  "author": {
+    "name": "peterpawluk"
+  }
+}

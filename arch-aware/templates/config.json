@@ -1,0 +1,131 @@
+{
+  "version": "0.1.0",
+  "projectTypes": ["gradle", "npm"],
+  "modules": [
+    {
+      "name": "api",
+      "path": "modules/api",
+      "deps": ["shared", "service"],
+      "importPatterns": {
+        "java": "com.example.api",
+        "kotlin": "com.example.api",
+        "typescript": "@myproject/api"
+      }
+    },
+    {
+      "name": "service",
+      "path": "modules/service",
+      "deps": ["shared", "data"],
+      "importPatterns": {
+        "java": "com.example.service",
+        "kotlin": "com.example.service"
+      }
+    },
+    {
+      "name": "data",
+      "path": "modules/data",
+      "deps": ["shared"],
+      "importPatterns": {
+        "java": "com.example.data",
+        "kotlin": "com.example.data"
+      }
+    },
+    {
+      "name": "shared",
+      "path": "modules/shared",
+      "deps": [],
+      "importPatterns": {
+        "java": "com.example.shared",
+        "kotlin": "com.example.shared"
+      }
+    },
+    {
+      "name": "batch",
+      "path": "modules/batch",
+      "deps": ["shared", "service"],
+      "importPatterns": {
+        "java": "com.example.batch",
+        "kotlin": "com.example.batch"
+      }
+    }
+  ],
+  "boundaryRules": [
+    {
+      "from": "api",
+      "cannotImport": ["batch", "data"],
+      "canImport": ["shared", "service"],
+      "reason": "API and batch are independent entry points. API accesses data only through the service layer.",
+      "exceptions": [
+        {
+          "file": "modules/api/src/main/java/com/example/api/LegacyReportService.java",
+          "reason": "Temporary bridge during batch migration. Tracked in ARCH-567.",
+          "expires": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "from": "batch",
+      "cannotImport": ["api"],
+      "reason": "API and batch are independent entry points. Batch must not depend on API request/response types."
+    },
+    {
+      "from": "data",
+      "cannotImport": ["api", "batch", "service"],
+      "reason": "Data layer has no knowledge of higher layers. Dependencies flow downward only."
+    },
+    {
+      "from": "shared",
+      "cannotImport": ["api", "batch", "service", "data"],
+      "reason": "Shared module is a leaf dependency with zero internal dependencies."
+    }
+  ],
+  "sharedModules": ["shared"],
+  "criticalPaths": [
+    {
+      "name": "Patient lookup",
+      "modules": ["api", "service", "data"],
+      "verificationNotes": "Integration test in modules/api/src/test/java/com/example/api/PatientLookupIT.java covers the full path. Error handling at service-data boundary must propagate DatabaseException as ServiceException."
+    },
+    {
+      "name": "Batch processing",
+      "modules": ["batch", "service", "data"],
+      "verificationNotes": "End-to-end test in modules/batch/src/test/java/com/example/batch/BatchProcessingE2E.java. Retry logic at service boundary handles transient failures."
+    }
+  ],
+  "architectureStyle": "layered",
+  "maturity": "alpha",
+  "addIntegration": false,
+  "scanOptions": {
+    "excludePaths": [
+      "**/node_modules/**",
+      "**/build/**",
+      "**/target/**",
+      "**/dist/**",
+      "**/.gradle/**"
+    ],
+    "maxDepth": 5,
+    "includeTestModules": false
+  },
+  "importMaps": {
+    "java": {
+      "api": "com.example.api",
+      "service": "com.example.service",
+      "data": "com.example.data",
+      "shared": "com.example.shared",
+      "batch": "com.example.batch"
+    },
+    "kotlin": {
+      "api": "com.example.api",
+      "service": "com.example.service",
+      "data": "com.example.data",
+      "shared": "com.example.shared",
+      "batch": "com.example.batch"
+    },
+    "typescript": {
+      "api": "@myproject/api",
+      "service": "@myproject/service",
+      "data": "@myproject/data",
+      "shared": "@myproject/shared"
+    }
+  }
+}

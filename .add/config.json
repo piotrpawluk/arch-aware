@@ -1,0 +1,145 @@
+{
+  "$schema": "https://github.com/MountainUnicorn/add/config.schema.json",
+  "version": "0.5.0",
+  "project": {
+    "name": "arch-aware",
+    "description": "Claude Code plugin that provides continuous architecture awareness for multi-module projects. Catches boundary violations, circular dependencies, and architectural drift in real time during coding sessions.",
+    "created": "2026-03-19",
+    "author": "peterpawluk"
+  },
+  "maturity": {
+    "level": "poc",
+    "promoted_from": null,
+    "promoted_date": null,
+    "next_promotion_criteria": "Feature specs for core components, test coverage above 20%, basic CI pipeline"
+  },
+  "architecture": {
+    "languages": [
+      {
+        "name": "Bash",
+        "version": "POSIX-compatible",
+        "role": "scripting"
+      },
+      {
+        "name": "Perl",
+        "version": "5.x",
+        "role": "scripting"
+      }
+    ],
+    "backend": {
+      "framework": null,
+      "version": null,
+      "runtime": "bash + perl (POSIX-portable)"
+    },
+    "frontend": {
+      "framework": null,
+      "version": null,
+      "bundler": "none"
+    },
+    "database": {
+      "type": null,
+      "version": null
+    },
+    "containerized": false,
+    "container_strategy": "none",
+    "suggested_by_claude": false
+  },
+  "infrastructure": {
+    "git_host": "github",
+    "git_remote": null,
+    "cloud_provider": "none",
+    "cloud_services": [],
+    "cicd": {
+      "platform": "github-actions",
+      "scaffolded_by_add": false,
+      "pipeline_file": ".github/workflows/ci.yml"
+    },
+    "infrastructure_as_code": "none"
+  },
+  "environments": {
+    "tier": 2,
+    "local": {
+      "run": "claude --plugin-dir ./arch-aware",
+      "test": "shellcheck scripts/*.sh hooks/*.sh",
+      "e2e": null,
+      "url": null
+    },
+    "production": {
+      "deploy_trigger": "npm publish / plugin registry publish",
+      "verify": ["shellcheck", "manual testing"],
+      "url": null,
+      "requires_approval": true
+    }
+  },
+  "quality": {
+    "mode": "standard",
+    "coverage_threshold": 80,
+    "type_check_blocking": false,
+    "e2e_required": false,
+    "screenshot_protocol": false,
+    "lint": {
+      "backend": "shellcheck scripts/*.sh hooks/*.sh"
+    },
+    "typecheck": {
+      "backend": null
+    },
+    "test": {
+      "unit": "bats tests/unit/",
+      "integration": "bats tests/integration/",
+      "e2e": null
+    }
+  },
+  "collaboration": {
+    "autonomy_level": "autonomous",
+    "team_size": "solo",
+    "commit_review_gate": false,
+    "pr_review_gate": false,
+    "deploy_approval_required": true
+  },
+  "source_control": {
+    "branching": "feature-branches",
+    "default_branch": "main",
+    "commit_convention": "conventional",
+    "pr_template": true,
+    "protected_branches": ["main"]
+  },
+  "branding": {
+    "accentColor": "#0891b2",
+    "presetName": "ocean",
+    "palette": {
+      "accent": "#0891b2",
+      "accentLight": "#22d3ee",
+      "accentDark": "#0e7490",
+      "accentMuted": "#67e8f9",
+      "accentGlow": "rgba(8,145,178,0.4)",
+      "gradientStart": "#0891b2",
+      "gradientMid": "#06b6d4",
+      "gradientEnd": "#22d3ee",
+      "success": "#22c55e",
+      "warning": "#eab308",
+      "info": "#0ea5e9"
+    },
+    "fonts": null,
+    "tone": null,
+    "logoPath": null,
+    "styleGuideSource": null
+  },
+  "imageGeneration": {
+    "enabled": false,
+    "tool": null,
+    "plugin": null,
+    "nudged": false,
+    "lastDetected": null
+  },
+  "changelog": {
+    "lastProcessedCommit": null,
+    "lastVersionTag": null
+  },
+  "planning": {
+    "current_milestone": "M1-MVP",
+    "current_cycle": null,
+    "wip_limit": 2,
+    "parallel_agents": 1,
+    "cycle_history": []
+  }
+}

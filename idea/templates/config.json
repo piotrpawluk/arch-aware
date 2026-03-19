@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0",
+  "projectType": "{{PROJECT_TYPE}}",
+  "modules": [],
+  "boundaryRules": [
+    {
+      "_comment": "Example: API module should not import from batch processing",
+      "from": "api",
+      "cannotImport": ["batch"],
+      "reason": "API and batch are independent entry points"
+    },
+    {
+      "_comment": "All modules can import from shared",
+      "from": "*",
+      "canImport": ["shared"]
+    }
+  ],
+  "sharedModules": ["shared"],
+  "criticalPaths": [
+    {
+      "name": "example-path",
+      "modules": ["api", "service", "shared"],
+      "verificationNotes": "Run integration tests for this path"
+    }
+  ],
+  "architectureStyle": "layered",
+  "addIntegration": true,
+  "scanOptions": {
+    "excludePaths": ["**/test/**", "**/build/**", "**/target/**", "**/node_modules/**", "**/dist/**"],
+    "maxDepth": 5,
+    "includeTestModules": false
+  }
+}
